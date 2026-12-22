@@ -25,6 +25,7 @@ namespace Jellyfin.Plugin.Pgsql.Database;
 public sealed class PgSqlDatabaseProvider : IJellyfinDatabaseProvider
 {
     private const string BackupFolderName = "PgsqlBackups";
+    private const int MinWorkerThreads = 100;
     private readonly ILogger<PgSqlDatabaseProvider> _logger;
     private readonly IApplicationPaths _applicationPaths;
 
@@ -49,6 +50,17 @@ public sealed class PgSqlDatabaseProvider : IJellyfinDatabaseProvider
 
         var connectionBuilder = GetConnectionBuilder(customOptions);
         connectionBuilder.ApplicationName = $"jellyfin+{FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly()!.Location).FileVersion}";
+
+        // A query that waits for a free connection blocks its worker thread, and Npgsql needs another one to wake it up.
+        // .NET starts with one per processor and adds more only slowly, so with few connections all of them can end up
+        // waiting, and Jellyfin stalls for seconds.
+        ThreadPool.GetMinThreads(out var workerThreads, out var completionPortThreads);
+        if (connectionBuilder.MaxPoolSize < MinWorkerThreads
+            && workerThreads < MinWorkerThreads
+            && ThreadPool.SetMinThreads(MinWorkerThreads, completionPortThreads))
+        {
+            _logger.LogInformation("Raised the minimum number of worker threads from {Previous} to {MinWorkerThreads}, because PostgreSQL is limited to {MaxPoolSize} connections", workerThreads, MinWorkerThreads, connectionBuilder.MaxPoolSize);
+        }
 
         options
             .UseNpgsql(connectionBuilder.ToString(), pgSqlOptions =>
