@@ -14,6 +14,8 @@ This plugin lets [Jellyfin Server](https://github.com/jellyfin/jellyfin) keep it
 
 **This version is for Jellyfin 12.4 only.** Don't update Jellyfin until there is a version of the plugin for the next release.
 
+**Don't switch for speed.** In our benchmark, SQLite was faster with one and with five people clicking around non-stop. From ten to forty, neither was clearly ahead, and a library with about 14,000 episodes didn't change that. For one person you would hardly notice: the home screen took 60 ms with PostgreSQL and 32 ms with SQLite. The test ran on a 10-core Mac with PostgreSQL in Docker.
+
 - [What this fork adds](#what-this-fork-adds)
 - [Set up](#set-up)
 - [Move an existing server from SQLite](#move-an-existing-server-from-sqlite)
