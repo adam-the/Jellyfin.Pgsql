@@ -313,7 +313,11 @@ public sealed class PgSqlDatabaseProvider : IJellyfinDatabaseProvider
 
             // Command timeout in seconds (0 = no limit). Defaults to Npgsql's 30s.
             // Raise it via POSTGRES_COMMAND_TIMEOUT for slow queries on large libraries.
-            CommandTimeout = int.Parse(Environment.GetEnvironmentVariable("POSTGRES_COMMAND_TIMEOUT") ?? "30", CultureInfo.InvariantCulture)
+            CommandTimeout = int.Parse(Environment.GetEnvironmentVariable("POSTGRES_COMMAND_TIMEOUT") ?? "30", CultureInfo.InvariantCulture),
+
+            // Most connections open at once; further queries wait for a free one. Defaults to Npgsql's 100.
+            // Lower it via POSTGRES_MAX_POOL_SIZE if PostgreSQL is short of memory: each connection can hold tens of MB.
+            MaxPoolSize = int.Parse(Environment.GetEnvironmentVariable("POSTGRES_MAX_POOL_SIZE") ?? "100", CultureInfo.InvariantCulture)
         };
 
         if (includeErrorDetail)
