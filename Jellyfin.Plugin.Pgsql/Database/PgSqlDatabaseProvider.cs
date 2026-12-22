@@ -12,6 +12,7 @@ using Jellyfin.Database.Implementations.DbConfiguration;
 using MediaBrowser.Common.Configuration;
 using MediaBrowser.Controller.Configuration;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 using Microsoft.Extensions.Logging;
 using Npgsql;
 
@@ -146,6 +147,10 @@ public sealed class PgSqlDatabaseProvider : IJellyfinDatabaseProvider
     /// <inheritdoc/>
     public void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
+        // Jellyfin's entities declare maximum lengths that SQLite ignores, so longer values do reach the database, such as
+        // the app version Seerr's development builds sign in with. PostgreSQL would enforce them and reject the whole row.
+        configurationBuilder.Conventions.Remove<MaxLengthAttributeConvention>();
+        configurationBuilder.Conventions.Remove<StringLengthAttributeConvention>();
     }
 
     /// <inheritdoc/>

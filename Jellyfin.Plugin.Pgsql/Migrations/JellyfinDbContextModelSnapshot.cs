@@ -62,33 +62,28 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("ItemId")
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("text");
 
                     b.Property<int>("LogSeverity")
                         .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Overview")
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
+                        .HasColumnType("text");
 
                     b.Property<long>("RowVersion")
                         .IsConcurrencyToken()
                         .HasColumnType("bigint");
 
                     b.Property<string>("ShortOverview")
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Type")
                         .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("text");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
@@ -558,8 +553,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Client")
                         .IsRequired()
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<Guid>("ItemId")
                         .HasColumnType("uuid");
@@ -595,12 +589,10 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Client")
                         .IsRequired()
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<string>("DashboardTheme")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<bool>("EnableNextVideoInfoOverlay")
                         .HasColumnType("boolean");
@@ -627,8 +619,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
                         .HasColumnType("integer");
 
                     b.Property<string>("TvHome")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
@@ -678,8 +669,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Path")
                         .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("character varying(512)");
+                        .HasColumnType("text");
 
                     b.Property<Guid?>("UserId")
                         .HasColumnType("uuid");
@@ -702,8 +692,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Client")
                         .IsRequired()
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<int?>("IndexBy")
                         .HasColumnType("integer");
@@ -719,8 +708,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("SortBy")
                         .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
+                        .HasColumnType("text");
 
                     b.Property<int>("SortOrder")
                         .HasColumnType("integer");
@@ -1096,8 +1084,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Value")
                         .IsRequired()
-                        .HasMaxLength(65535)
-                        .HasColumnType("character varying(65535)");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -1127,8 +1114,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -1152,13 +1138,11 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("AppName")
                         .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
+                        .HasColumnType("text");
 
                     b.Property<string>("AppVersion")
                         .IsRequired()
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("timestamp with time zone");
@@ -1171,13 +1155,11 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("DeviceId")
                         .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("character varying(256)");
+                        .HasColumnType("text");
 
                     b.Property<string>("DeviceName")
                         .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("character varying(64)");
+                        .HasColumnType("text");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -1257,17 +1239,14 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<string>("AudioLanguagePreference")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("text");
 
                     b.Property<string>("AuthenticationProviderId")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("text");
 
                     b.Property<string>("CastReceiverId")
-                        .HasMaxLength(32)
-                        .HasColumnType("character varying(32)");
+                        .HasColumnType("text");
 
                     b.Property<bool>("DisplayCollectionsView")
                         .HasColumnType("boolean");
@@ -1319,17 +1298,14 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("NormalizedUsername")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("text");
 
                     b.Property<string>("Password")
-                        .HasMaxLength(65535)
-                        .HasColumnType("character varying(65535)");
+                        .HasColumnType("text");
 
                     b.Property<string>("PasswordResetProviderId")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("text");
 
                     b.Property<bool>("PlayDefaultAudioTrack")
                         .HasColumnType("boolean");
@@ -1348,8 +1324,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
                         .HasColumnType("bigint");
 
                     b.Property<string>("SubtitleLanguagePreference")
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("text");
 
                     b.Property<int>("SubtitleMode")
                         .HasColumnType("integer");
@@ -1359,8 +1334,7 @@ namespace Jellyfin.Plugin.Pgsql.Migrations
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
